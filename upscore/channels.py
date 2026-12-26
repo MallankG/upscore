@@ -7,7 +7,6 @@ import subprocess
 import time
 import urllib.parse
 import urllib.request
-from datetime import date
 
 from . import agent, budget, connectors, credit, db, gamify, integrations
 
