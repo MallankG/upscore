@@ -295,7 +295,6 @@ class IntegrationTest(unittest.TestCase):
         self.assertTrue(self.posts("/sendMessage")[-1]["text"].startswith("🎙 “spent twenty dollars on tacos”"))
 
     def test_12_dashboard_audio_and_missing_stt(self):
-        import base64
         audio = [("voice-note", "audio/webm;codecs=opus", b"\x1aE fake webm")]
         reply = self.agent.respond("web", "", "web", audio)
         self.assertTrue(reply.startswith("🎙 “spent twenty dollars on tacos”"))
