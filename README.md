@@ -1,4 +1,4 @@
-# 📈 Upscore
+# Upscore
 
 **A personal agent that coaches your credit score up.** You forward it your card alerts and receipts, and text it your spending in plain English. It tracks utilization, due dates and subscriptions, then gives you a dated plan with reminders so you never pay late or report a high balance.
 
@@ -14,11 +14,16 @@ web dashboard / CLI ──────────────┘   (Muse Ember 
 - **Statement-date aware.** It tells you what to pay *before the statement closes* so the card reports under 10%.
 - **Python standard library only.** There's nothing to `pip install`.
 
+## Why
+A credit score drops for simple reasons: a late payment, or a card that reports a high balance on its statement date. Most people only find out after it happens. Upscore watches your cards for you and tells you what to pay, and when, before it counts.
+
+## Features
+
 ### Gamified, so the habits stick
 - **Pip, your credit buddy.** Pip grows from **seed → sprout → sapling → bloom → mighty oak** as you level up. Its face follows your utilization: happy, okay or worried (wilting leaves and a sweat drop).
 - **XP and levels.** You earn XP for logging transactions, on-time payments, score check-ins, daily check-ins and achievements.
 - **Streaks.** 🔥 tracks days you've checked in, and 🛡 tracks months paid on time on every card.
-- **19 achievements** with progress bars, in tiers: Card on file → Bookkeeper → Ledger legend, On time → Clean quarter → Half-year hero → Perfect year, Under 30 → Single digits, Up ten/twenty-five/fifty, Goal crusher, Snip snip, Survived Uncle Gary.
+- **20 achievements** with progress bars, in tiers: Card on file → First receipt → Bookkeeper → Ledger legend, Paper trail, On time → Clean quarter → Half-year hero → Perfect year, Under 30 → Single digits, Week warrior → Habit locked, Up ten/twenty-five/fifty, Goal crusher, Snip snip, Reward hunter, Survived Uncle Gary.
 - **A milestone path** to your goal score, where the next milestone is highlighted.
 - **Unlock celebrations.** New achievements show up as a toast with confetti on the dashboard, and as a "🏆 Achievement unlocked" line in Slack, Telegram or email.
 
@@ -67,7 +72,7 @@ Any connector that isn't connected is skipped quietly. The dashboard's **Connect
 ### Voice
 Tap the mic on the dashboard or send a Telegram voice note. The audio is transcribed by the **Deepgram connector**, and Pip shows what it heard ("🎙 …") before acting on it. The speaker button reads Pip's replies aloud.
 
-### Features
+### More features
 - **Statements and receipts as images or PDFs.** Send a photo on Telegram or upload one on the dashboard. Muse Spark reads it and records the card and its transactions.
 - **What-if simulator.** "What if I pay $800 on Chase?" returns utilization before and after plus an estimated score range.
 - **Weekly check-in and streaks.** Every Sunday you get spend vs. last week, upcoming due dates, your on-time streak and the one move to make. If a due date passes with no payment logged, it alerts you while there's still time.
@@ -117,3 +122,13 @@ Say these in Slack, Telegram, the dashboard, or an email to the agent's inbox:
 - Files sent in Slack: Slack serves them from `files.slack.com`, which the connector doesn't proxy, so they only work when `SLACK_BOT_TOKEN` is set. Email attachments: the AgentMail connector doesn't allow the attachments endpoint. Use Telegram or the dashboard for statements.
 
 *Upscore gives educational guidance based on public credit-scoring factors. It is not financial advice.*
+
+## What I learned
+- Building a tool-calling agent where the model only reads and writes through tools, and every number comes from plain Python code, so it can't make up figures.
+- Credit math that depends on dates: utilization (how much of your limit you use) is measured on the statement closing date, not the due date.
+- Talking to many outside services (email, Slack, Telegram, voice, search) with only Python's standard library, and polling each one safely in the background.
+- Keeping a hosted app free: daily caps per paid service, with a clean fallback when a cap is hit.
+- Testing a whole agent end to end against small fake HTTP servers, so no real API is called in tests.
+
+## License
+MIT License with Claude Restriction. See [LICENSE](LICENSE).
